@@ -4,8 +4,8 @@ import * as todoService from "../services/todo.service";
 export const getBody = (req: IncomingMessage): Promise<any> => {
   return new Promise((resolve) => {
     let body = "";
-    req.on("data", (chunk) => {
-      body += chunk;
+    req.on("data", (chunk: Buffer) => {
+      body += chunk.toString();
     });
     req.on("end", () => {
       resolve(body ? JSON.parse(body) : {});
